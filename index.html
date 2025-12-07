@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermaClinic - Specjalistyczna Klinika Dermatologiczna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            background: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c5f7f;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2c5f7f;
+        }
+
+        .nav-cta {
+            background: #2c5f7f;
+            color: white !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: #1f4154;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4rem;
+            gap: 4rem;
+            min-height: 600px;
+            background: linear-gradient(135deg, #f8fafb 0%, #f0f4f8 100%);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            background: #2c5f7f;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .hero-cta:hover {
+            background: #1f4154;
+        }
+
+        .hero-image {
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            min-height: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 4rem;
+            background: #ffffff;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            padding: 2.5rem;
+            background: #f8fafb;
+            border-radius: 8px;
+            border: 1px solid #e8ecf1;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .service-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Specialists Section */
+        .specialists {
+            padding: 5rem 4rem;
+            background: #f8fafb;
+        }
+
+        .specialists-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .specialist-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .specialist-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .specialist-image {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .specialist-info {
+            padding: 2rem;
+        }
+
+        .specialist-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .specialist-title {
+            font-size: 14px;
+            color: #2c5f7f;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .specialist-bio {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            padding: 5rem 4rem;
+            background: #ffffff;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+        }
+
+        .contact-info p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            margin: 2rem 0;
+        }
+
+        .contact-details p {
+            font-size: 15px;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .contact-details strong {
+            color: #2c5f7f;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        input, textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e8ecf1;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2c5f7f;
+            box-shadow: 0 0 0 3px rgba(44, 95, 127, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            background: #2c5f7f;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .form-submit:hover {
+            background: #1f4154;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #2c5f7f 0%, #1f4154 100%);
+            color: white;
+            padding: 3rem 4rem;
+            text-align: center;
+            margin: 0;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: white;
+            color: #2c5f7f;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 16px;
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 14px;
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #2c5f7f;
+        }
+
+        footer p {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                gap: 2rem;
+                min-height: auto;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero-image {
+                min-height: 300px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .specialists-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .services {
+                padding: 3rem 2rem;
+            }
+
+            .specialists {
+                padding: 3rem 2rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-section {
+                padding: 3rem 2rem;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+            }
+
+            .cta {
+                padding: 2rem 1rem;
+            }
+
+            .cta h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                width: 100%;
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specialists-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specialist-image {
+                height: 250px;
+            }
+
+            .service-card {
+                padding: 1.5rem;
+            }
+
+            .services {
+                padding: 2rem 1rem;
+            }
+
+            .specialists {
+                padding: 2rem 1rem;
+            }
+
+            .contact-section {
+                padding: 2rem 1rem;
+            }
+
+            .contact-container {
+                gap: 1.5rem;
+            }
+
+            .contact-info h2 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 1.5rem;
+            }
+
+            .cta {
+                padding: 1.5rem 1rem;
+            }
+
+            .cta h2 {
+                font-size: 22px;
+            }
+
+            .cta p {
+                font-size: 16px;
+            }
+
+            form {
+                gap: 1rem;
+            }
+
+            footer {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">DermaClinic</a>
+        <ul>
+            <li><a href="#uslugi">Usługi</a></li>
+            <li><a href="#specjalisci">Specjaliści</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+            <li><a href="https://www.znanylekarz.pl/" target="_blank" rel="noopener noreferrer" class="nav-cta">Umów wizytę</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Twoja skóra w najlepszych rękach</h1>
+            <p>Specjalistyczna klinika dermatologiczna z nowoczesnym zapleczem technicznym i doświadczonym zespołem lekarzy gotowych zadbać o zdrowie i urodę Twojej skóry.</p>
+            <a href="https://www.znanylekarz.pl/elzbieta-zarychta-2/ginekolog-ginekologia-dziecieca/warszawa#address-id=961218&is-online-only=false&filters%5Bspecializations%5D%5B%5D=57" target="_blank" rel="noopener noreferrer" class="hero-cta">Umów bezpłatną konsultację</a>
+        </div>
+        <div class="hero-image" style="background-image: url('111.jpg.png');"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="uslugi">
+        <h2 class="section-title">Nasze Usługi</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔬</div>
+                <h3>Dermatologia Ogólna</h3>
+                <p>Kompleksowa diagnostyka i leczenie chorób skóry, włosów i paznokci. Kompleksowe badania dermatologiczne z użyciem nowoczesnych technologii.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Zabiegi Estetyczne</h3>
+                <p>Zaawansowane procedury upiększające takie jak laserowe usuwanie zmian, peelingi chemiczne i zabiegi regeneracyjne.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Leczenie Trądziku</h3>
+                <p>Specjalistyczne podejście do leczenia trądziku w każdym wieku. Kompleksowa terapia dostosowana do indywidualnych potrzeb pacjenta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialists Section -->
+    <section class="specialists" id="specjalisci">
+        <h2 class="section-title">Nasz Zespół Specjalistów</h2>
+        <div class="specialists-grid">
+            <div class="specialist-card">
+                <div class="specialist-image" style="background-image: url('222.jpg.png');"></div>
+                <div class="specialist-info">
+                    <h3>Dr Jan Kowalski</h3>
+                    <p class="specialist-title">Dermatolog Spec., Chirurg</p>
+                    <p class="specialist-bio">Specjalista dermatologii z 15-letnim doświadczeniem. Specjalizuje się w leczeniu chorób skóry i zabiegach chirurgicznych. Pełne wykształcenie medyczne uzyskane na Uniwersytecie Warszawskim.</p>
+                </div>
+            </div>
+
+            <div class="specialist-card">
+                <div class="specialist-image" style="background-image: url('lFxtFwJ6HpvX147JDfatb');"></div>
+                <div class="specialist-info">
+                    <h3>Dr Anna Nowak</h3>
+                    <p class="specialist-title">Dermatolożka, Kosmetolog</p>
+                    <p class="specialist-bio">Lekarz dermatolog z certyfikacją w kosmetologii medycznej. Specjalistka w zakresie zabiegów estetycznych i rejuvenacji skóry. Autentyczna i zaangażowana w opiekę nad pacjentami.</p>
+                </div>
+            </div>
+
+            <div class="specialist-card">
+                <div class="specialist-image" style="background-image: url('tn35cKmh5wnEu8QHmTc64');"></div>
+                <div class="specialist-info">
+                    <h3>Dr Piotr Lewandowski</h3>
+                    <p class="specialist-title">Dermatolog Pediatryczny</p>
+                    <p class="specialist-bio">Specjalista pediatrycznej dermatologii z doświadczeniem w leczeniu dzieci i młodzieży. Łagodne podejście do najmłodszych pacjentów z pełną specjalizacją medyczną.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="kontakt">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Skontaktuj się z nami</h2>
+                <p>Chętnie odpowiemy na wszystkie Twoje pytania i umówimy Cię na konsultację. Jeśli masz jakieś wątpliwości, skontaktuj się z nami za pomocą formularza poniżej lub skorzystaj z naszych danych kontaktowych.</p>
+                
+                <div class="contact-details">
+                    <p><strong>📍 Adres:</strong><br>ul. Szpitalna 15, 00-031 Warszawa</p>
+                    <p><strong>📞 Telefon:</strong><br>+48 22 123 45 67</p>
+                    <p><strong>✉️ Email:</strong><br>kontakt@dermaclinic.pl</p>
+                    <p><strong>🕐 Godziny otwarcia:</strong><br>Pon-Pt: 9:00-18:00<br>Sob: 10:00-14:00</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Imię i nazwisko</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adres email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Numer telefonu</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Wiadomość</label>
+                    <textarea id="message" name="message" required placeholder="Opisz swój problem lub pytanie..."></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">Wyślij wiadomość</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Gotów zmienić swoją skórę?</h2>
+        <p>Umów wizytę dziś i zacznij swoją transformację z DermaClinic</p>
+        <a href="https://www.znanylekarz.pl/" target="_blank" rel="noopener noreferrer" class="cta-button">Zarezerwuj wizytę na ZnanyLekarz.pl</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>O klinice</h4>
+                <p>Specjalistyczna klinika dermatologiczna z 15-letnim doświadczeniem w opiece nad skórą pacjentów.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Szybkie linki</h4>
+                <p><a href="#uslugi">Usługi</a></p>
+                <p><a href="#specjalisci">Specjaliści</a></p>
+                <p><a href="#kontakt">Kontakt</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Kontakt</h4>
+                <p>Tel: +48 22 123 45 67<br>Email: kontakt@dermaclinic.pl</p>
+            </div>
+        </div>
+        <p>&copy; 2025 DermaClinic. Wszystkie prawa zastrzeżone.</p>
+    </footer>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            // Podstawowa walidacja
+            if (!name || !email || !message) {
+                alert('Proszę wypełnić wszystkie wymagane pola.');
+                return;
+            }
+
+            // Wysłanie formularza
+            const formData = {
+                name: name,
+                email: email,
+                message: `Telefon: ${phone}\n\n${message}`
+            };
+
+            // Wysyłanie do API
+            fetch(`${window.HATCH_CONFIG.apiBaseUrl}/services/send_email`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą wkrótce.');
+                    document.getElementById('contactForm').reset();
+                    // Resetuj formularz
+                    document.querySelector('form').reset();
+                } else {
+                    alert('Coś poszło nie tak. Spróbuj ponownie.');
+                }
+            })
+            .catch(error => {
+                console.error('Błąd:', error);
+                alert('Błąd podczas wysyłania wiadomości.');
+            });
+        }
+    </script>
+</body>
+</html>

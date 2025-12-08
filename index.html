@@ -601,9 +601,9 @@
         <div class="hero-content">
             <h1>Twoja skóra w najlepszych rękach</h1>
             <p>Specjalistyczna klinika dermatologiczna z nowoczesnym zapleczem technicznym i doświadczonym zespołem lekarzy gotowych zadbać o zdrowie i urodę Twojej skóry.</p>
-            <a href="https://www.znanylekarz.pl/elzbieta-zarychta-2/ginekolog-ginekologia-dziecieca/warszawa#address-id=961218&is-online-only=false&filters%5Bspecializations%5D%5B%5D=57" target="_blank" rel="noopener noreferrer" class="hero-cta">Umów bezpłatną konsultację</a>
+            <a href="https://www.znanylekarz.pl/" target="_blank" rel="noopener noreferrer" class="hero-cta">Umów bezpłatną konsultację</a>
         </div>
-        <div class="hero-image" style="background-image: url('https://github.com/fmajer29-spec/test1/blob/main/222.jpg.png');"></div>
+        <div class="hero-image" style="background-image: url('tn35cKmh5wnEu8QHmTc64');"></div>
     </section>
 
     <!-- Services Section -->
@@ -633,7 +633,7 @@
         <h2 class="section-title">Nasz Zespół Specjalistów</h2>
         <div class="specialists-grid">
             <div class="specialist-card">
-                <div class="specialist-image" style="background-image: url('222.jpg.png');"></div>
+                <div class="specialist-image" style="background-image: url('tn35cKmh5wnEu8QHmTc64');"></div>
                 <div class="specialist-info">
                     <h3>Dr Jan Kowalski</h3>
                     <p class="specialist-title">Dermatolog Spec., Chirurg</p>
@@ -745,6 +745,8 @@
                 return;
             }
 
+            console.log('Wysyłanie formularza...', {name, email, phone, message});
+
             // Wysłanie formularza
             const formData = {
                 name: name,
@@ -752,8 +754,11 @@
                 message: `Telefon: ${phone}\n\n${message}`
             };
 
+            const apiUrl = `${window.HATCH_CONFIG.apiBaseUrl}/services/send_email`;
+            console.log('API URL:', apiUrl);
+
             // Wysyłanie do API
-            fetch(`${window.HATCH_CONFIG.apiBaseUrl}/services/send_email`, {
+            fetch(apiUrl, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -761,18 +766,25 @@
                 body: JSON.stringify(formData)
             })
             .then(response => {
+                console.log('Odpowiedź API:', response.status, response.statusText);
+                
                 if (response.ok) {
-                    alert('Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą wkrótce.');
-                    document.getElementById('contactForm').reset();
+                    alert('✅ Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą wkrótce.');
                     // Resetuj formularz
                     document.querySelector('form').reset();
+                    return response.json();
                 } else {
-                    alert('Coś poszło nie tak. Spróbuj ponownie.');
+                    return response.json().then(error => {
+                        throw new Error(`API Error: ${response.status} - ${JSON.stringify(error)}`);
+                    });
                 }
             })
+            .then(data => {
+                console.log('Sukces:', data);
+            })
             .catch(error => {
-                console.error('Błąd:', error);
-                alert('Błąd podczas wysyłania wiadomości.');
+                console.error('❌ Błąd podczas wysyłania:', error);
+                alert(`❌ Błąd: ${error.message}\n\nSpróbuj ponownie lub skontaktuj się bezpośrednio: +48 22 123 45 67`);
             });
         }
     </script>

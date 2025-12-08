@@ -676,7 +676,7 @@
                 </div>
             </div>
 
-            <form onsubmit="handleFormSubmit(event)">
+            <form action="https://formspree.io/f/mblnaydv" method="POST">
                 <div class="form-group">
                     <label for="name">Imię i nazwisko</label>
                     <input type="text" id="name" name="name" required>
@@ -730,63 +730,6 @@
         <p>&copy; 2025 DermaClinic. Wszystkie prawa zastrzeżone.</p>
     </footer>
 
-    <script>
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
-            const message = document.getElementById('message').value;
 
-            // Podstawowa walidacja
-            if (!name || !email || !message) {
-                alert('Proszę wypełnić wszystkie wymagane pola.');
-                return;
-            }
-
-            console.log('Wysyłanie formularza...', {name, email, phone, message});
-
-            // Wysłanie formularza
-            const formData = {
-                name: name,
-                email: email,
-                message: `Telefon: ${phone}\n\n${message}`
-            };
-
-            const apiUrl = `${window.HATCH_CONFIG.apiBaseUrl}/services/send_email`;
-            console.log('API URL:', apiUrl);
-
-            // Wysyłanie do API
-            fetch(apiUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(formData)
-            })
-            .then(response => {
-                console.log('Odpowiedź API:', response.status, response.statusText);
-                
-                if (response.ok) {
-                    alert('✅ Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się z Tobą wkrótce.');
-                    // Resetuj formularz
-                    document.querySelector('form').reset();
-                    return response.json();
-                } else {
-                    return response.json().then(error => {
-                        throw new Error(`API Error: ${response.status} - ${JSON.stringify(error)}`);
-                    });
-                }
-            })
-            .then(data => {
-                console.log('Sukces:', data);
-            })
-            .catch(error => {
-                console.error('❌ Błąd podczas wysyłania:', error);
-                alert(`❌ Błąd: ${error.message}\n\nSpróbuj ponownie lub skontaktuj się bezpośrednio: +48 22 123 45 67`);
-            });
-        }
-    </script>
 </body>
 </html>
